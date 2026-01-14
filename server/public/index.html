@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ódio on the Disco</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    
+<body class="bg-zinc-900 text-zinc-100 h-screen flex items-center justify-center">
+
+  <div class="bg-zinc-800 rounded-xl shadow-xl p-6 w-full max-w-md space-y-4">
+
+    <h1 class="text-xl font-semibold text-center">
+      🎧 Emergency Voice
+    </h1>
+
+    <!-- Join -->
+    <div id="joinSection" class="space-y-3">
+      <input
+        id="nick"
+        placeholder="Your nickname"
+        class="w-full px-3 py-2 rounded bg-zinc-700 outline-none focus:ring-2 ring-indigo-500"
+      />
+
+      <button
+        id="join"
+        class="w-full bg-indigo-600 hover:bg-indigo-500 transition py-2 rounded font-semibold"
+      >
+        Join voice
+      </button>
+
+      <div id="loader" class="text-center text-sm text-zinc-400 hidden">
+        Connecting...
+      </div>
+    </div>
+
+    <!-- Room -->
+    <div id="roomSection" class="hidden space-y-3 w-full">
+      <div class="text-sm text-zinc-400">Connected users</div>
+      <ul id="users" class="space-y-2"></ul>
+      <div class="w-full flex align-center justify-center">
+        <button id="disconnect" class="border-red-700 rounded-md m-auto p-2 text-sm bg-red-500">Disconnect</button>
+      </div>
+    </div>
+
+  </div>
+    <script src="index.js"></script>
+  </body>
+</html>
