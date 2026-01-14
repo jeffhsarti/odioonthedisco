@@ -1,3 +1,5 @@
+const { TURN_URL, TURN_USER, TURN_PASS } = window.APP_CONFIG;
+
 const socket = io("http://localhost:3000");
 const room = "sala1";
 
@@ -35,9 +37,9 @@ async function startWebRTC() {
     iceServers: [
       { urls: "stun:stun.l.google.com:19302" },
       {
-        urls: "turn:189.33.64.100:3478",
-        username: "voice",
-        credential: "1234",
+        urls: TURN_URL,
+        username: TURN_USER,
+        credential: TURN_PASS,
       },
     ],
   });

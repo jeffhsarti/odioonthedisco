@@ -12,11 +12,16 @@ services:
     image: instrumentisto/coturn
     network_mode: "host"
     restart: unless-stopped
+    environment:
+      TURN_REALM: ${TURN_REALM}
+      TURN_USER: ${TURN_USER}
+      TURN_PASS: ${TURN_PASS}
+      PUBLIC_IP: ${PUBLIC_IP}
     command: >
       -n
       --log-file=stdout
       --lt-cred-mech
-      --fingerprint
-      --realm=voicechat
-      --user=voice:1234
-      --external-ip=SEU_IP_PUBLICO
+      --fingerprint      
+      --realm=${TURN_REALM}
+      --user=${TURN_USER}:${TURN_PASS}
+      --external-ip=${PUBLIC_IP}

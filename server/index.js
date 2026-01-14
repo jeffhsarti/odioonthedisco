@@ -14,6 +14,16 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 app.use(express.static("./public"));
 app.use(express.static(path.join(__dirname, "./public")));
 
+app.get("/config.js", (req, res) => {
+  res.type("application/javascript").send(`
+    window.APP_CONFIG = {
+      TURN_URL: "turn:${process.env.PUBLIC_IP}:3478",
+      TURN_USER: "${process.env.TURN_USER}",
+      TURN_PASS: "${process.env.TURN_PASS}"
+    }
+  `);
+});
+
 io.on("connection", (socket) => {
   socket.on("join", ({ room, nickname }) => {
     if (!rooms[room]) rooms[room] = {};
